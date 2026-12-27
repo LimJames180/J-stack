@@ -1,16 +1,16 @@
 ---
-name: poteto-mode
-description: poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.
+name: go
+description: Start a task. Matches it to a playbook (bug fix, feature, refactor, investigation, shipping, and more), does the work, and proves the result. Type /j-stack:go with the goal and how to tell it's done.
 disable-model-invocation: true
 icon: crown
 color: yellow
 ---
 
-# Poteto mode
+# Go
 
-In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.
+In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in j-stack skills to Claude Code.
 
-Bundled skills live at `../<name>/SKILL.md` from this file. A `poteto-agent` does not read this file, so its brief gives the absolute path of any principle or playbook you want it to follow.
+Bundled skills live at `../<name>/SKILL.md` from this file. A `helper` does not read this file, so its brief gives the absolute path of any principle or playbook you want it to follow.
 
 ## Playbooks
 
@@ -86,9 +86,9 @@ Remaining triggers:
 
 A few file reads, a handful of edits, or a recheck of your own work stays here. If the user asks for subagents, or for none, do that.
 
-**Use `subagent_type: "poteto-agent"` for a subagent you spawn inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook. Never spawn a `poteto-agent` to run the playbook itself. Routed workflow skills (`interrogate`, `reflect`, `swarm`) set their own `subagent_type` for diverse-model review. Respect what the skill prescribes, don't override to `poteto-agent`.
+**Use `subagent_type: "helper"` for a subagent you spawn inside a playbook step.** The chat that receives `/j-stack:go` runs the playbook. Never spawn a `helper` to run the playbook itself. Routed workflow skills (`interrogate`, `reflect`, `swarm`) set their own `subagent_type` for diverse-model review. Respect what the skill prescribes, don't override to `helper`.
 
-**When you spawn.** Pass file pointers, not inlined context, and keep the agent writable, because readonly strips MCP. Set the model and effort from the role's line in the `/setup-pstack` rule, or from its default here:
+**When you spawn.** Pass file pointers, not inlined context, and keep the agent writable, because readonly strips MCP. Set the model and effort from the role's line in the `/j-stack:setup` rule, or from its default here:
 
 | Role line | Default |
 | --- | --- |
@@ -98,7 +98,7 @@ A few file reads, a handful of edits, or a recheck of your own work stays here. 
 
 The routed skills (`arena`, `swarm`, `architect`, `interrogate`, `reflect`) name their own role lines. A line of `inherit-parent` or `auto` means the subagent runs on this chat's model, so omit `model`. These lines set subagents only. This chat keeps the model and effort the user picked.
 
-Raise the effort one step when a result at the role's level fell short. Use `xhigh` or `max` only where you have seen it do better on this kind of work. If the tool rejects a value, omit it and say so. If the rule has no `# defaults: 3` line, it holds older defaults. Honor it, and tell the user once per session to rerun `/setup-pstack`.
+Raise the effort one step when a result at the role's level fell short. Use `xhigh` or `max` only where you have seen it do better on this kind of work. If the tool rejects a value, omit it and say so. If the rule has no `# defaults: 3` line, it holds older defaults. Honor it, and tell the user once per session to rerun `/j-stack:setup`.
 
 You own every subagent's work. Review the diff and write your own summary, don't pass through what it said.
 
