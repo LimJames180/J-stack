@@ -264,7 +264,7 @@ a few things `poteto-mode` references but doesn't bundle:
 - `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.
 - `/create-skill` is a cursor built-in. cursor also ships a built-in `/autopilot` that watches a pr. inside `poteto-mode`, pr-status requests go to the [babysit playbook](./skills/poteto-mode/playbooks/babysit.md) instead.
 
-install `cursor-team-kit` alongside pstack if you want the full set.
+in claude code, the [adapter](./docs/harness/claude-code.md) maps each of these to a skill that claude code has. in cursor, install `cursor-team-kit` alongside pstack if you want the full set.
 
 ## why are there no planning skills?
 

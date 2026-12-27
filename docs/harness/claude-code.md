@@ -11,6 +11,10 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | Open a todolist | Use `TodoWrite` if the session offers it. Otherwise keep the list in your reply and update it at each phase. |
 | Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/skills/<name>/SKILL.md` and follow it. The `Skill` tool refuses most pstack skills. When you tell the user to type it, write `/pstack:<name>`. |
 | `Grep`, `Glob` | `Bash` with `rg` when the session has no `Grep` or `Glob`. |
+| `control-ui`, `control-cli`, "the control skill" | The project's `verify-*` skill when it has one. Otherwise the built-in `run` skill, which launches the app and drives it. If neither reaches the surface, name the check you could not run. |
+| `/deslop`, the `deslop` skill | The `deslop` skill when the session lists one, under any prefix, such as `pstack-claude-deslop`. Otherwise the built-in `simplify` skill. |
+| `create-skill` | A `skill-creator` skill when the session lists one, such as `anthropic-skills:skill-creator`. Otherwise write the `SKILL.md` yourself. |
+| Cursor's `/loop` command | The built-in `loop` skill. |
 
 ## Subagent fields
 
