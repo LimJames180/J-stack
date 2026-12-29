@@ -46,7 +46,7 @@ When one agent writes both the code and the tests, one misunderstanding ends up 
 
 When the chat thinks a test is wrong, it can't just change it. A third agent, the judge, compares the test and the code with your request. It can also decide that your request doesn't settle the question, and then the question comes to you.
 
-Read the spec when the chat posts it. A wrong line there costs one reply to fix, and later it costs a rebuild. For a small feature the chat writes the tests itself. You can also choose:
+Read the spec when the chat posts it. A wrong line there costs one reply to fix, and later it costs a rebuild. For a small feature the chat writes the tests itself, and its final reply says what it tested and what it decided for you. You can also choose:
 
 ```text
 /j-stack:go add csv export to reports, invoices, and payroll. use a separate test agent.

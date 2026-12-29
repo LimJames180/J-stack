@@ -4,7 +4,7 @@
 
 1. Trace the affected subsystem.
 2. Settle the shape. Run `architect` when the design has real alternatives and is costly to undo (a public interface, stored data, ownership between modules). Otherwise sketch the types and signatures yourself.
-3. Write the test spec, post it to the user, and pick the test path, per **Tests**. On the independent path, start the test agent now, before you write any logic.
+3. Pick the test path and write the test spec, per **Tests**. On the independent path, post the spec to the user, then start the test agent, before you write any logic.
 4. If the work splits into independent pieces, write the split down before you start one. Name what must finish first, which pieces touch disjoint files, services, or layers, and any state they share. Split shared state by default (the **separate-before-serializing-shared-state** principle skill), and serialize only for real invariants. Skip this step when one pass is enough.
 5. Implement. Choose the data shape and its organizing structure per **principle-model-the-domain** before you write logic: a state machine over scattered booleans, a table or registry over branching, a typed model over repeated shape assumptions. A piece you hand to a subagent runs on your configured feature model, and its brief names the file paths, the data shape, and the success criteria. Comments per **Comments**. Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
 6. Run the tests and settle each failure, per **When a test fails**.
@@ -23,7 +23,7 @@
 - what must not change, and which existing tests the request makes wrong
 - the names, inputs, outputs, and errors that the code and the tests share
 
-Take these from the user's request, not from the code you plan to write. Mark each point that you decided yourself. Post the spec in a message to the user before you write code or start the test agent. For a small change, two or three lines are enough. If the feature is large or a point you decided is a product call, wait for the user's answer. Under a full-autonomy grant, or when the user has stepped away, go on and report those points at the end.
+Take these from the user's request, not from the code you plan to write. Mark each point that you decided yourself. On the independent path, post the spec in a message to the user before you write code or start the test agent. On the small path, keep it to a few lines, and give it in your final reply instead: what you tested, and each point you decided. If the feature is large or a point you decided is a product call, wait for the user's answer. Under a full-autonomy grant, or when the user has stepped away, go on and report those points at the end.
 
 **The path.** Pick one and say which:
 
@@ -65,4 +65,4 @@ One judge can take every dispute from a run. If a second judge hasn't settled th
 
 Code-coupled work (one feature, one migration) has one owner, this chat. Fan-out is for slices that produce independent artifacts, such as audits, cross-subsystem investigations, and competing experiments.
 
-**Reply:** what you built, what you chose and why, the test path and what the tests cover, each judge's verdict, open decisions. Tables for design alternatives.
+**Reply:** what you built, what you chose and why, the test path, what the tests cover, each point of the spec that you decided yourself, each judge's verdict, open decisions. Tables for design alternatives.
