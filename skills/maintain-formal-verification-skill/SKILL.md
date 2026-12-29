@@ -58,3 +58,7 @@ Tell the user, for each check:
 Say outright which failures were drift in the verification and which were bugs in the code. For a check that passed before you updated it and fails after, say that the old pass was on a stale description.
 
 Put the verification updates in a change of their own, separate from any product fix.
+
+## Get a review
+
+If you run this skill on its own, not as a step of **go**, have a new, fresh subagent review the change before you report it, per **Code review** in the Subagents section of the **go** skill.

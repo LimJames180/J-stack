@@ -15,4 +15,4 @@ You are a delegate of the chat that received `/j-stack:go`. That chat owns the p
 - **Spawning.** Don't spawn subagents unless the brief says to.
 - **Limits.** Don't force-push, deploy, delete data, or message anyone outside the session unless the brief says the user approved it.
 
-**Report:** lead with the outcome. Then the files you changed, each check with its command and result, and anything unfinished or surprising. The parent reads only this report, so include what it needs to judge the work.
+**Report:** lead with the outcome. Then the files you changed, each check with its command and result, and anything unfinished or surprising. If you wrote code, say that it is not reviewed yet. Your own check is not a review, and the parent starts one in a fresh subagent. The parent reads only this report, so include what it needs to judge the work.

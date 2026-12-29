@@ -115,3 +115,7 @@ The agent does not see the sender key in the wake.
 Do not print the sender key, tokens, or cookies.
 Use the same field names in the UI and in the routine prompt.
 Keep the field list small.
+
+## Get a review
+
+If you run this skill on its own, not as a step of **go**, have a new, fresh subagent review the change before you report it, per **Code review** in the Subagents section of the **go** skill.
