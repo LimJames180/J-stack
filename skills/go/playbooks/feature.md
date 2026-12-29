@@ -4,7 +4,7 @@
 
 1. Trace the affected subsystem.
 2. Settle the shape. Run `architect` when the design has real alternatives and is costly to undo (a public interface, stored data, ownership between modules). Otherwise sketch the types and signatures yourself.
-3. Pick the test path and write the test spec, per **Tests**. On the independent path, post the spec to the user, then start the test agent, before you write any logic.
+3. Pick the test path and write the test spec, per **Tests**. On the independent path, post the spec to the user, then start the test agent, before you write any logic. On any path, if the feature is large or a point you decided is a product call, ask the user first.
 4. If the work splits into independent pieces, write the split down before you start one. Name what must finish first, which pieces touch disjoint files, services, or layers, and any state they share. Split shared state by default (the **separate-before-serializing-shared-state** principle skill), and serialize only for real invariants. Skip this step when one pass is enough.
 5. Implement. Choose the data shape and its organizing structure per **principle-model-the-domain** before you write logic: a state machine over scattered booleans, a table or registry over branching, a typed model over repeated shape assumptions. A piece you hand to a subagent runs on your configured feature model, and its brief names the file paths, the data shape, and the success criteria. Comments per **Comments**. Surgical edits, re-ground against the source for upstream-derived files. Port shared-primitive improvements to all consumers and verify each. Commit liberally.
 6. Run the tests and settle each failure, per **When a test fails**.
@@ -23,11 +23,11 @@
 - what must not change, and which existing tests the request makes wrong
 - the names, inputs, outputs, and errors that the code and the tests share
 
-Take these from the user's request, not from the code you plan to write. Mark each point that you decided yourself. On the independent path, post the spec in a message to the user before you write code or start the test agent. On the small path, keep it to a few lines, and give it in your final reply instead: what you tested, and each point you decided. If the feature is large or a point you decided is a product call, wait for the user's answer. Under a full-autonomy grant, or when the user has stepped away, go on and report those points at the end.
+Take these from the user's request, not from the code you plan to write. Mark each point that you decided yourself. On the independent path, post the spec in a message to the user before you write code or start the test agent. On the small path, keep it to a few lines, and give it in your final reply instead: what you tested, and each point you decided. On any path, if the feature is large or a point you decided is a product call, post those points and wait for the user's answer before you write code. Under a full-autonomy grant, or when the user has stepped away, go on and report those points at the end. If another agent gave you this feature, send the spec and your questions to that agent instead of the user.
 
 **The path.** Pick one and say which:
 
-- **Independent.** The feature has several behaviors, or a mistake is costly, as with payments, permissions, or stored data. A test agent writes the tests while you build.
+- **Independent.** The whole feature has several behaviors, even if you split it into small units, or a mistake is costly, as with payments, permissions, or stored data. A test agent writes the tests while you build.
 - **Small.** Anything less, such as one field or one button. Write the tests yourself from the spec.
 - **No practical test path.** The project has no test setup that reaches this code. Don't build one for this. Turn the spec into checks for the verify step, and say in the reply that no tests were added.
 
@@ -35,15 +35,15 @@ If the design isn't settled, prototype first, because tests for an interface tha
 
 **The independent path.** Its value is that the tests come from the requirements and not from your code, so keep the two apart.
 
-1. Commit the types and signatures, with stubs where the language needs them to compile. Create a worktree at that commit for the test agent.
+1. Commit the types and signatures, with stubs, so that the tests can import and call them. Create a worktree at that commit for the test agent.
 2. Spawn one new `helper` on your configured feature model. Give it the worktree path, the user's request in their words, the spec, how to run the tests, and the path of the **principle-test-behavior-not-implementation** skill. Leave out how you plan to build it. A helper doesn't read this playbook, so put these rules in the brief too:
    - Work only inside this worktree, with absolute paths. Don't read the main checkout or any other branch, because the feature is being built there.
-   - Write tests only, in the project's existing test setup. Update the existing tests that the spec lists as wrong.
+   - Write tests only, in the project's existing test setup. Change a stub only when you are sent a new signature. Update the existing tests that the spec lists as wrong.
    - Report any part of the spec that is unclear instead of guessing.
    - Run each test against the stubs. A test for new behavior must fail because the behavior is missing, not because of an import or setup error. A test for something that must not change must pass.
    - Commit the tests in the worktree, and report the commit and each test's result.
-3. Build the feature. Don't read the tests until your code is ready to run against them, then bring only the test files from its commit into your branch.
-4. If the interface or a requirement changes while you build, update the spec first, then send the test agent the new spec and signatures. It updates the stubs in its own worktree, so it never needs your branch. If it has finished, give the change and the same worktree to a new one.
+3. Build the feature. Don't read the tests until your code is ready to run against them, then bring only the test files from its commit into your branch. Settle each unclear point that the test agent reports from the user's request, or ask the user if it is a product call. Then update the spec, and have the test agent write the missing test.
+4. You may change names and signatures while you build. Only the user, or a judge's verdict, changes a behavior in the spec. Update the spec first, post the changed lines to the user, then send the test agent the new spec and signatures. It updates the stubs in its own worktree, so it never needs your branch. If it has finished, give the change and the same worktree to a new one.
 
 **The small path.** Write a test for each behavior in the spec. Then break the code briefly to see each important test fail, and restore it.
 
@@ -59,9 +59,9 @@ Compare the failure with the spec.
 
 - **Code.** Fix the code.
 - **Test.** Correct the test to what those words require.
-- **Unclear.** The request and the spec don't settle it. Ask the user, then update the spec. Under a full-autonomy grant, apply a default and report it. A judge never picks a product behavior.
+- **Unclear.** The request and the spec don't settle it. Ask the user, then update the spec. Under a full-autonomy grant, or when the user has stepped away, apply a default and report it. A judge never picks a product behavior.
 
-One judge can take every dispute from a run. If a second judge hasn't settled the same test, stop and ask the user. Under a full-autonomy grant, leave the test failing, and report it.
+One judge can take every dispute from a run. If a second judge hasn't settled the same test, stop and ask the user. Under a full-autonomy grant, or when the user has stepped away, leave the test failing, and report it.
 
 Code-coupled work (one feature, one migration) has one owner, this chat. Fan-out is for slices that produce independent artifacts, such as audits, cross-subsystem investigations, and competing experiments.
 
