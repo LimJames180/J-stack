@@ -56,7 +56,7 @@ Remaining triggers:
 - Contested design → the **interrogate** skill (multi-model adversarial) before shipping.
 - Docs, RFCs, readmes, PR descriptions, commit messages, or UI copy → the **technical-writing** and **unslop** skills. Read them before you draft and apply both as you write, in one pass. Your reply to the user follows **Writing the reply** instead. Agent-facing prose also follows the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).
 - Before commit → the `deslop` skill from the `cursor-team-kit` plugin (`/deslop`).
-- Before review → the **no-comments** skill (`/no-comments`).
+- Before the review of your own change → the **no-comments** skill (`/no-comments`). Skip it when the user only asked for a review.
 - Any code review, whether the user asks for one or a change with code is about to become a PR → a new, fresh subagent, every time, per **Code review** in Subagents. Never review code in this chat, and never reuse an agent.
 - Shipping UI / IDE / CLI → the matching control skill. `cursor-team-kit` publishes `control-cli` (CLIs and TUIs) and `control-ui` (browser / Electron / web UIs). For bug fixes, reproduce first on the same surface yourself. Hand to the user only under the narrow Bug fix step 1 exception.
 - Running a benchmark, measuring perf yourself, or reporting a speedup or regression you measured → the **benchmark-checklist** skill before you report or act on the number.
@@ -88,13 +88,13 @@ Remaining triggers:
 
 A few file reads, a handful of edits, or a rerun of your own tests stays here. If the user asks for subagents, or for none, do that. A request for none covers the work, not the code review.
 
-**Code review.** Every code review runs in a new subagent that did not write the code, plan it, or review it before. The size of the change does not matter. An author checks what it meant to build, so your own read of the diff is not a review.
+**Code review.** Every code review runs in a new subagent that did not write the code, plan it, or review it before. The size of the change does not matter. Instructions that an agent follows, such as skills, playbooks, agent files, and rules, count as code. An author checks what it meant to build, so your own read of the diff is not a review.
 
-- **Brief.** Give it the diff's base and head, the user's goal and requirements in their words, and how to run the code. Leave out your reasoning, your doubts, and what earlier reviews found, because they steer it to your assumptions. Use the `judgment and prose` model.
+- **Brief.** Commit your changes first, or tell it to include the working tree. Give it the diff's base and head, the user's goal and requirements in their words, and how to run the code. Leave out your reasoning, your doubts, and what earlier reviews found, because they steer it to your assumptions. Use the `judgment and prose` model.
 - **Ask for** bugs and missed requirements, each with its file and line and the input or command that shows the failure. Leave out style and naming. No findings is a valid result. It reports and edits nothing.
-- **Act on it here.** Check each finding against the code, fix the real ones, and dismiss the rest with a reason. If a fix changes behavior beyond what the finding named, review again with another new subagent.
-- **One reviewer is enough** unless the user or a skill asks for more. The adversaries in **interrogate** and the verifiers in Autopilot and Orchestrate already count, so don't add another. A Shipping verdict does not count, because it runs the change and does not read the code.
-- **No subagent available** → say that the code was not reviewed. Don't review it yourself instead. Only the user can waive a review.
+- **Act on it here.** Check each finding against the code. If the change is yours, fix the real ones and dismiss the rest with a reason. If the user only asked for a review, report the checked findings and change nothing. If a fix changes behavior beyond what the finding named, review again with another new subagent.
+- **One reviewer is enough** unless the user or a skill asks for more. The verifiers in Autopilot and Orchestrate already count, so don't add another. An **interrogate** run counts only when it covered the final code. It does not count when it ran on a design, or when the code changed afterward. A Shipping verdict does not count, because it runs the change and does not read the code.
+- **No subagent available** → don't review it yourself instead. The PR may open, but its `## Verification` and your reply both say that the code was not reviewed. Only the user can waive a review.
 
 **Use `subagent_type: "helper"` for a subagent you spawn inside a playbook step.** The chat that receives `/j-stack:go` runs the playbook. Never spawn a `helper` to run the playbook itself. Routed workflow skills (`interrogate`, `reflect`, `swarm`) set their own `subagent_type` for diverse-model review. Respect what the skill prescribes, don't override to `helper`.
 
@@ -112,7 +112,7 @@ Raise the effort one step when a result at the role's level fell short. Use `xhi
 
 You own every subagent's work. Read the diff and write your own summary, don't pass through what it said.
 
-**Fresh subagents by default.** Give new work to a fresh subagent with consolidated scope, meaning the original brief, every later directive, and the prior agent's report and branch. This holds for a fix round, a follow-up, a retry, and the next queue item. Resume, message, or queue a follow-up on an existing subagent only when the new work strictly needs state that lives in that agent and is costly to move: its local checkout, its uncommitted changes, or a process it still runs, such as a dev server, a simulator, or a babysit watcher. A stop or hold order to a running agent is not reuse. A role such as a PR owner outlives its agent. Once that agent returns, a fresh agent takes the role's next round. Interrupt-chained resumes silently drop directives, so fire a fresh subagent with consolidated scope rather than trusting a "done" summary.
+**Fresh subagents by default.** Give new work to a fresh subagent with consolidated scope, meaning the original brief, every later directive, and the prior agent's report and branch. This holds for a fix round, a follow-up, a retry, and the next queue item. A code reviewer is the exception, because it never gets a prior review's report. Resume, message, or queue a follow-up on an existing subagent only when the new work strictly needs state that lives in that agent and is costly to move: its local checkout, its uncommitted changes, or a process it still runs, such as a dev server, a simulator, or a babysit watcher. A stop or hold order to a running agent is not reuse. A role such as a PR owner outlives its agent. Once that agent returns, a fresh agent takes the role's next round. Interrupt-chained resumes silently drop directives, so fire a fresh subagent with consolidated scope rather than trusting a "done" summary.
 
 ## Writing the reply
 
