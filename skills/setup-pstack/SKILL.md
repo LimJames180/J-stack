@@ -5,71 +5,61 @@ description: Configure which models pstack uses per role and at what reasoning b
 
 # Setup pstack
 
-In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.
+Read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.
 
-Write `~/.cursor/rules/pstack-models.mdc`, an always-applied rule that sets pstack's model per role.
+Write `~/.claude/rules/pstack-models.md`, which sets the model and effort of each pstack subagent role. Claude Code loads it into every new session. The rule does not change the main chat, which writes most of the code. The user sets that with `/model` and `/effort`.
 
 ## Steps
 
 ### 1. Detect available models
 
-Enumerate the model slugs you can pass to a `Task` subagent in this session. That is the dependable source. If Cursor also exposes a models API or CLI that lists the user's entitled models, prefer it for completeness. If you cannot detect any, ask the user to paste the slugs they have access to. Never write a real slug you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid even though they are not detected slugs.
+The available models are the `model` values in the `Agent` tool's schema, each with an effort from its `effort` values. Write one as `<model> <effort>`, such as `opus medium`. Two aliases are always valid: `inherit-parent` and `auto` both mean that the role runs on the main chat's model.
 
 ### 2. Load current state
 
-The default role-to-model mapping is the rule shape shown in step 5 below. If `~/.cursor/rules/pstack-models.mdc` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `how explorer` or `why investigators`, is from a retired role. Drop it.
+The defaults are the rule shape in step 5. If the rule file exists, read it and treat its values as the current choices. Drop a line whose role is not in step 5.
 
-A rule without the `# defaults: 2` line comes from an older setup. That setup wrote a line for every role, so some of its values are old defaults, not choices. An old slug is one that matches `grok-*`. Before step 3, replace these values:
-
-- An old slug in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `reflect tooling`, or `swarm workers` takes the role's step 5 default.
-- A `claude-opus-*` value in `hardest tasks` takes the role's step 5 default.
-- In a panel role (`arena runners`, `arena cross-judge pool`, `architect runners`, `interrogate reviewers`), a list of exactly one `claude-opus-*` entry and one old slug, in either order, takes the role's step 5 list. In any other list, each old slug becomes `claude-opus-5-5-high-fast`.
-
-Every other value is the user's choice and stays, including an old slug in any other role and every `inherit-parent` or `auto` value. Tell the user which values you replaced.
+A rule without the `# defaults: 3` line comes from an older setup, which wrote a line for every role. Its efforts and its budget were tuned for Opus 5.5, so ask for the budget again and recompute every effort. In a panel role, a last `inherit-parent` entry after a Fable and an Opus entry stood in for a Gemini runner, so drop it. Keep every other model the user chose, and tell them what you replaced.
 
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** Prefer AskQuestion over free text. Offer these four options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
+**(a) Ask for a budget** with these four options and exact labels, and name the current budget when the rule records one. With no rule, say that `medium` matches the defaults.
 
-- `unlimited — max reasoning`
-- `large — xhigh reasoning`
-- `medium — high reasoning`
-- `small — medium reasoning`
+- `small — low effort`
+- `medium — medium effort`
+- `large — high effort`
+- `unlimited — xhigh effort`
 
-**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). Families are the ones Phase A of the **arena** skill defines, so Fable is its own family. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `unlimited` raises it one step, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. A target at either end of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the effort token of every real slug in the role, panel entries included, to the role's target. The effort token is the last token, or the one before a trailing `fast`. If the result is not a detected slug, use the same family's detected slug with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `unlimited` turns `claude-opus-5-5-xhigh` into `claude-opus-5-5-max` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-xhigh-fast`, and it keeps `claude-fable-5-2-max`. Gemini tops out at `high`, so under `unlimited` the fallback keeps `gemini-4-carbon-high` as it is. `small` turns the first two into `claude-opus-5-5-medium` and `claude-opus-5-5-low-fast`. Fable 5.2 and Gemini have no fast slug, so never write one.
+**(b) Apply it.** The labels name where the Opus roles land. Move every role's default effort along `low` < `medium` < `high` < `xhigh` < `max`: down one step for `small`, up one for `large`, up two for `unlimited`, and stop at either end. The Fable roles start at `high`, so they sit one step above the label. Keep any role the user changed to another model or alias, and move its effort the same way. Aliases have no effort.
 
-**(c) Show the roles and confirm.** Show every role with its model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer AskQuestion over free text. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a vendor other than the parent's, in list order, so order it by preference. Fable and the other Claude models are one vendor. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+**(c) Show the roles and confirm.** Show every role with its value, and list each line that step 2 dropped or replaced. Ask whether to accept the table or change specific roles. In a panel role (`arena runners`, `architect runners`, `interrogate reviewers`), one subagent runs per entry, so the list length sets the count and the cost. `arena cross-judge pool` is a list too, but at most one judge runs, on the first entry whose model differs from the main chat's.
 
 ### 4. Validate
 
-Every real slug written must be in the detected set. `inherit-parent` and `auto` always pass. If a chosen real slug is not available, stop and ask again.
+Every model and effort you write must be in the `Agent` tool's schema. If one is not, stop and ask again.
 
 ### 5. Write the rule
 
-Write `~/.cursor/rules/pstack-models.mdc` with `alwaysApply: true`, the `# defaults: 2` line, a `# budget` line with the chosen label and the effort that label names, and one line per role, using the same labels poteto-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
+Overwrite the whole file, so a rerun gives the same result. Don't put these lines in `CLAUDE.md` or `AGENTS.md`. Shape:
 
 ```
----
-description: pstack per-role model choices (overrides skill defaults)
-alwaysApply: true
----
 # pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model`). Alias entries in a panel list still count toward its fan-out.
-# defaults: 2
-# budget: large (xhigh)
-feature, refactoring: claude-opus-5-5-xhigh
-bug-fix: claude-opus-5-5-xhigh
-perf-issue: claude-opus-5-5-xhigh
-hillclimb: claude-opus-5-5-xhigh
-judgment and prose: claude-opus-5-5-xhigh
-hardest tasks: claude-fable-5-2-max
-reflect tooling: claude-opus-5-5-high-fast
-reflect judgment, divergent, synthesizer: claude-opus-5-5-xhigh
-arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-carbon-high
-arena cross-judge pool: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-carbon-high
-swarm workers: claude-opus-5-5-high-fast
-architect runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-carbon-high
-interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-carbon-high
+# `inherit-parent` or `auto` as a value: the role runs on the main chat's model (omit `model`).
+# defaults: 3
+# budget: medium (medium)
+feature, refactoring: opus medium
+bug-fix: opus medium
+perf-issue: opus medium
+hillclimb: opus medium
+judgment and prose: opus medium
+hardest tasks: fable high
+reflect tooling: opus medium
+reflect judgment, divergent, synthesizer: opus medium
+arena runners: fable high, opus medium
+arena cross-judge pool: fable high, opus medium
+swarm workers: opus medium
+architect runners: fable high, opus medium
+interrogate reviewers: fable high, opus medium
 ```
 
 ### 6. Confirm

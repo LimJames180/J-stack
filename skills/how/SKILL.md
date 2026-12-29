@@ -14,10 +14,8 @@ If the scope is ambiguous, state your interpretation and explore. The user can r
 
 ## 1. Explain
 
-Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that explores and explains in one pass. Give it the user's question and this brief:
+Trace the code yourself, without editing it. Write for a senior engineer who is new to this area. They should finish with a solid mental model, and be able to start working in the code confidently.
 
-> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
+## 2. Split a wide question
 
-## 2. Present
-
-Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+When the question spans several subsystems that can be traced separately, spawn one `readonly: true` subagent per subsystem. Give each the user's question, its subsystem, and the audience above. Combine their findings into one explanation in your own words.
