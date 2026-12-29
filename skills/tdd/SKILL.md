@@ -18,6 +18,7 @@ Do not force a test when it would be impractical. If the available test would re
 4. **Run the new test before fixing.** Confirm it fails for the intended reason. If it passes or fails for an unrelated reason, correct the test or reproduction before editing the implementation.
 5. **Fix the bug.** Make the smallest production change that satisfies the intended behavior while preserving nearby contracts.
 6. **Rerun the regression test.** Confirm the test now passes.
+7. **Get a review.** If you run this skill on its own, not as a step of **go**, have a new, fresh subagent review the change before you report it, per **Code review** in the Subagents section of the **go** skill.
 
 ## If a Failing Test Is Impractical
 

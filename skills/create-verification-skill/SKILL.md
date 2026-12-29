@@ -44,3 +44,7 @@ Run its own instructions end to end once: launch, doctor, drive ONE mapped featu
 ## 5. Offer the maintenance loop
 
 Point the user at `/maintain-verification-skill` for keeping the map honest as the app changes. Suggest a cadence only if they ask.
+
+## Get a review
+
+If you run this skill on its own, not as a step of **go**, have a new, fresh subagent review the change before you report it, per **Code review** in the Subagents section of the **go** skill.

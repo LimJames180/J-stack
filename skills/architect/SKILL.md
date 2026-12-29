@@ -54,6 +54,8 @@ If the human pushes back on the shape (in a checkpoint or after the fact), treat
 
 Replace `not implemented` bodies with code, pseudocode with logic. The synthesized sketch is the contract. Deviations from it are signal to surface, not friction to absorb silently. If a function needs a parameter the sketch didn't anticipate, ask whether the sketch was wrong, the requirement was missed, or the implementation is overreaching.
 
+When the code is final and you run this skill on its own, not as a step of **go**, have a new, fresh subagent review the change before you report it, per **Code review** in the Subagents section of the **go** skill.
+
 ## Phase E: Scrap when the architecture is wrong
 
 If implementation keeps producing friction the sketch can't absorb, throw the sketch out. Don't bolt fixes onto a wrong design, per the **redesign-from-first-principles** and **fix-root-causes** principle skills.

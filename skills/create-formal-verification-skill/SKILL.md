@@ -43,3 +43,7 @@ Follow the generated skill once, as the next agent would, on a scratch change th
 ## Hand off
 
 Tell the user what you verified, which tool you used and why, the bounds, what the check found in plain words, how to run it, and what it does not cover. Suggest a second target only if you found a close one. Point the user at `/maintain-formal-verification-skill` for bringing the verification back in line after changes that did not recheck it.
+
+## Get a review
+
+If you run this skill on its own, not as a step of **go**, have a new, fresh subagent review the change before you report it, per **Code review** in the Subagents section of the **go** skill.
