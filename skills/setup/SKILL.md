@@ -1,13 +1,13 @@
 ---
-name: setup-pstack
-description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
+name: setup
+description: Configure which models j-stack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /j-stack:setup, "configure j-stack models", "j-stack budget", or changing j-stack's model choices.
 ---
 
-# Setup pstack
+# Setup
 
-Read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.
+Read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in j-stack skills to Claude Code.
 
-Write `~/.claude/rules/pstack-models.md`, which sets the model and effort of each pstack subagent role. Claude Code loads it into every new session. The rule does not change the main chat, which writes most of the code. The user sets that with `/model` and `/effort`.
+Write `~/.claude/rules/pstack-models.md`, which sets the model and effort of each j-stack subagent role. Claude Code loads it into every new session. The rule does not change the main chat, which writes most of the code. The user sets that with `/model` and `/effort`.
 
 ## Steps
 
@@ -40,10 +40,12 @@ Every model and effort you write must be in the `Agent` tool's schema. If one is
 
 ### 5. Write the rule
 
+The file keeps the pstack name, so a rule written before the fork was renamed still works. An installed copy of the original pstack reads the same file.
+
 Overwrite the whole file, so a rerun gives the same result. Don't put these lines in `CLAUDE.md` or `AGENTS.md`. Shape:
 
 ```
-# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
+# j-stack model configuration. One line per role. Delete a line to fall back to the skill default.
 # `inherit-parent` or `auto` as a value: the role runs on the main chat's model (omit `model`).
 # defaults: 3
 # budget: medium (medium)
@@ -68,8 +70,8 @@ Tell the user the rule was written and that it applies to new sessions. Re-runni
 
 ### 7. Offer a verification skill (optional)
 
-Check whether the project has a way to drive the real app for proof (a `verify-*` skill, or an existing harness). If not, offer once: "want a project-local verification skill, so agents can drive the app the way a user does and prove changes work? I can generate one with /create-verification-skill." On yes, invoke `/create-verification-skill` (resolves wherever pstack is installed: workspace, user, or plugin). On no, move on without pushing.
+Check whether the project has a way to drive the real app for proof (a `verify-*` skill, or an existing harness). If not, offer once: "want a project-local verification skill, so agents can drive the app the way a user does and prove changes work? I can generate one with /create-verification-skill." On yes, invoke `/create-verification-skill` (resolves wherever j-stack is installed: workspace, user, or plugin). On no, move on without pushing.
 
 ### 8. Offer a formal verification skill (optional)
 
-Check whether the project already has a formal verification skill (a project skill that runs a model checker, a proof, or another verifier against the code). If not, offer once: "want a formal verification skill, so agents can prove a key property of your code holds in every case in scope, not only the cases tests reach? I can generate one with /create-formal-verification-skill." On yes, invoke `/create-formal-verification-skill` (resolves wherever pstack is installed: workspace, user, or plugin). On no, move on without pushing.
+Check whether the project already has a formal verification skill (a project skill that runs a model checker, a proof, or another verifier against the code). If not, offer once: "want a formal verification skill, so agents can prove a key property of your code holds in every case in scope, not only the cases tests reach? I can generate one with /create-formal-verification-skill." On yes, invoke `/create-formal-verification-skill` (resolves wherever j-stack is installed: workspace, user, or plugin). On no, move on without pushing.
