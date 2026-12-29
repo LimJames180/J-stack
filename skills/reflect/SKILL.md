@@ -59,7 +59,7 @@ Follow each approved row's Routing exactly:
 - `tune description: <skill path>` (the skill exists but didn't trigger when it should have): hand to `create-skill` and run its description-optimization loop.
 - `new skill via create-skill: <kebab-name>`: hand creation to `create-skill`. Do not invent the shape ad hoc.
 
-If your environment ships a SKILL.md validator, run it on every touched skill before declaring done.
+If your environment ships a SKILL.md validator, run it on every touched skill before declaring done. Then have a new, fresh subagent review the applied edits, per **Code review** in the Subagents section of the **go** skill.
 
 ## 6. Summarize for the user
 
