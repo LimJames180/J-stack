@@ -40,6 +40,18 @@ Sometimes you want the cause before any fix. For a live symptom, such as a leak,
 /j-stack:go here's a cpuprofile from the slow startup. tell me where the time goes and which source lines own it. no fix yet.
 ```
 
+## Let a second agent write the feature's tests
+
+When one agent writes both the code and the tests, one misunderstanding ends up in both, and the tests pass anyway. So for a feature with several behaviors, or one where a mistake is costly, the Feature playbook splits the two. The chat writes a short spec of what the feature must do, then builds it while a second agent writes tests from that spec without seeing the code.
+
+When the chat thinks a test is wrong, it can't just change it. A third agent, the judge, compares the test and the code with your request. It can also decide that your request doesn't settle the question, and then the question comes to you.
+
+Read the spec when the chat posts it. A wrong line there costs one reply to fix, and later it costs a rebuild. For a small feature the chat writes the tests itself. You can also choose:
+
+```text
+/j-stack:go add csv export to reports, invoices, and payroll. use a separate test agent.
+```
+
 ## Write the failing test first with `/tdd`
 
 When a bug has a cheap local test path, the whole prompt can be two words:
