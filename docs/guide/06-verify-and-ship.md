@@ -131,7 +131,7 @@ A counterexample in model terms convinces you. The PM or designer who owns the b
 /j-stack:go open the pr. small ordered commits, evidence in the description.
 ```
 
-The [Opening a PR playbook](../../skills/go/playbooks/opening-a-pr.md) works from a worktree, rebases the work into small ordered commits, cleans the diff, unslops the prose, and returns the PR link. Five narrow PRs beat one fat one, and stacked follow-ups beat a growing branch.
+The [Opening a PR playbook](../../skills/go/playbooks/opening-a-pr.md) works from a worktree, rebases the work into small ordered commits, cleans the diff, unslops the prose, and returns the PR link. Before the PR opens, a new subagent that never saw the work reviews the code for bugs and missed requirements. That happens on every code change, because an author checks what it meant to build. Five narrow PRs beat one fat one, and stacked follow-ups beat a growing branch.
 
 ## Drive the PR to merge-ready with Babysit
 
