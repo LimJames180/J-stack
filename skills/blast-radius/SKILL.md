@@ -30,7 +30,7 @@ Step 4 is usually one small script that imports the same library the app ships a
 
 ## Steps
 
-When you use this to review a diff, run the steps in a new, fresh subagent that did not write it, per **Code review** in the Subagents section of the **go** skill. Then check what it hands back. Run them in this chat only to plan a change that is not written yet.
+When you use this to review a diff, run the steps in a new, fresh subagent that did not write it, per **Code review** in the Subagents section of the **go** skill. Then check what it hands back. If you are that subagent, run the steps yourself. Otherwise, run them in this chat only to plan a change that is not written yet.
 
 1. Read the change. The diff, the symbols it adds, changes, and deletes, and what it now does differently, including the part the diff doesn't spell out. Pull the PR and its commits.
 2. Find the one fact it's safe because of. Most changes that look risky are safe because of a single fact, like "this call only drops already-dead cache entries and does nothing else". Find that fact. If it holds, most risky cases are cleared at once. Spend your time here, not on a long list of maybes.

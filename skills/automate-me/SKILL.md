@@ -82,7 +82,7 @@ Show the draft to the user and take feedback. Expect multiple iterations. Cut ru
 
 ### 6. Land it
 
-Work in a worktree off main. Commit and open a PR. Don't push to main directly.
+Work in a worktree off main. Commit, have a new, fresh subagent review the diff per **Code review** in the Subagents section of the **go** skill, then open a PR. Don't push to main directly.
 
 ## Guardrails
 
