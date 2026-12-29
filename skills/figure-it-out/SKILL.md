@@ -52,6 +52,6 @@ Log the run via the **show-me-your-work** skill. figure-it-out's work is usually
 
 Check the whole against the Phase A predicate on the real product, not just the harness. Encode any recurring correction as a gate, a lint rule, a check, or a script (the **encode-lessons-in-structure** principle skill).
 
-Once the code is final, have a new, fresh subagent review it before it becomes a PR, per **Code review** in the Subagents section of the **go** skill. When units ship as their own PRs, do this for each unit before its PR opens.
+Once the code is final, have a new, fresh subagent review it before you report it done, with or without a PR, per **Code review** in the Subagents section of the **go** skill. When units ship as their own PRs, review each unit before its PR opens instead, and don't review the whole again at the end.
 
 **Reply:** the playbook you designed, the rigor level and why, the decision-trail path, what's verified against the predicate, and what's still open.

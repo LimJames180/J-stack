@@ -8,7 +8,7 @@ Invoked at the end of every other playbook.
 
 **PRs.** Run `/deslop` from `cursor-team-kit` over the diff before commit and `/no-comments` before review. Write every PR title, description, and commit body with `/technical-writing` (every layer except Diátaxis, and apply the STE vocabulary rules: one word per action, keep articles, a plain verb over `-ing` where one works), then apply `/unslop`.
 
-**Code review.** After `/no-comments`, commit, then have a new, fresh subagent review the diff before you open the PR, per **Code review** in the `go` skill's Subagents section. This holds for every PR that changes code, whatever its size. Skills, playbooks, agent files, and rules count as code. A PR that changes only text for people, such as a readme, has no code to review. Fix the real findings before you open the PR.
+**Code review.** After `/no-comments`, commit, then have a new, fresh subagent review the diff before you open the PR, per **Code review** in the `go` skill's Subagents section. This holds for every PR that changes code, whatever its size. Skills, playbooks, agent files, and rules count as code. A PR that changes only text for people, such as a readme, has no code to review. Fix the real findings before you open the PR. If a fresh review already covered this change, such as at an earlier local commit, don't start another.
 
 Two cases open the PR first. A subagent that opens a PR does not start the review, because its parent does. Under Autopilot-full, Autopilot-stack, and Orchestrate, the root's verifiers are the review, so neither the owner nor the root adds another.
 
